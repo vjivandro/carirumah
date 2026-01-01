@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@layer base {
+  /* --- CONFIG WARNA (Sesuai Selera Kamu: SLATE THEME) --- */
+  :root {
+    /* Mode Terang: Putih agak keabuan dikit biar mata nyaman */
+    --background: 248 250 252; 
+    --foreground: 15 23 42;    
+    
+    --card: 255 255 255;       
+    --card-foreground: 15 23 42;
+
+    --input: 255 255 255;
+    --border: 203 213 225;     
+  }
+
+  /* Mode Gelap: INI WARNA FAVORITMU (Hitam Kebiruan) */
+  .dark {
+    /* Kita pakai Slate 900 (15, 23, 42) -> Biru Gelap Elegan */
+    /* BUKAN Slate 950 (2, 6, 23) -> Hitam Pekat Mati */
+    --background: 15 23 42;    
+    --foreground: 248 250 252; 
+    
+    /* Kartu sedikit lebih terang (Slate 800) untuk efek depth */
+    --card: 30 41 59;          
+    --card-foreground: 248 250 252;
+
+    --input: 30 41 59;         
+    --border: 51 65 85;        
+  }
+
+  /* --- RESET & GLOBAL STYLES --- */
+  * {
+    @apply border-[rgb(var(--border))];
+  }
+
+  body {
+    @apply bg-[rgb(var(--background))] text-[rgb(var(--foreground))] transition-colors duration-300;
+  }
+
+  /* Form Elements otomatis cantik */
+  input, textarea, select {
+    @apply bg-[rgb(var(--input))] text-[rgb(var(--foreground))] border border-[rgb(var(--border))] rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-300;
+  }
+
+  /* Table Styles */
+  table {
+    @apply w-full text-left border-collapse;
+  }
+  
+  thead {
+    @apply bg-slate-200 dark:bg-slate-800 text-[rgb(var(--foreground))];
+  }
+  
+  tr {
+    @apply border-b border-[rgb(var(--border))];
+  }
+
+  td, th {
+    @apply p-4 text-[rgb(var(--foreground))];
+  }
+}
